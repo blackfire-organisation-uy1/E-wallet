@@ -10,9 +10,17 @@ public class Users {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+
+    @Column(nullable = false)
     private String Name;
+
+    @Column(nullable = false,unique = true)
     private String Email;
+
+    @Column(nullable = false)
     private String Password;
+
+    @Column(nullable = false)
     private int Number;
 
     //relation 1 user -> many account
@@ -80,5 +88,9 @@ public class Users {
 
     public void setNumber(int number) {
         Number = number;
+    }
+
+    public void setId(long id) {
+        
     }
 }

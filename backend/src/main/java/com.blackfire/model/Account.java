@@ -7,7 +7,10 @@ public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+
     private long balance;
+
+    @Column(nullable = false)
     private int pin;
 
     // relation 1 account -> 1 user

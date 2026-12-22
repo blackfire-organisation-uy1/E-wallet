@@ -41,3 +41,7 @@ build/
 ### node et consort ###
 node_modules/
 .idea/
+
+# spring profiles locaux
+src/main/ressources/application-*.properties
+!src/main/ressources/application-mysql.properties.example
