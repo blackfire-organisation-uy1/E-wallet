@@ -1,11 +1,6 @@
 package com.blackfire.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.CascadeType;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.*;
 
 import javax.annotation.processing.Generated;
 
@@ -15,12 +10,15 @@ public class Transaction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private  long id;
 
-    //relation 1 une transaction -> un compte envoyeur
-    @OneToOne(mappedBy = "transaction",cascade = CascadeType.ALL,orphanRemoval = true)
-    private long sender;
+    // relation plusieurs transactions -> 1 compte envoyeur
+    @ManyToOne
+    @JoinColumn(name = "sender_id")
+    private Account sender;
 
-    //relation 1 transaction -> 1 compte recepteur
-    private long receiver;
+    // relation plusieurs transactions -> 1 compte récepteur
+    @ManyToOne
+    @JoinColumn(name = "receiver_id")
+    private Account receiver;
 
     private long amount;
     private String type;
@@ -29,7 +27,7 @@ public class Transaction {
     public Transaction() {}
 
     //constructeur avec champ
-    public Transaction(long id, long sender, long receiver, long amount, String type) {
+    public Transaction(long id, Account sender,Account receiver, long amount, String type) {
         this.id = id;
         this.sender = sender;
         this.receiver = receiver;
@@ -60,19 +58,19 @@ public class Transaction {
         this.amount += amount;
     }
 
-    public long getReceiver() {
+    public Account getReceiver() {
         return receiver;
     }
 
-    public void setReceiver(long receiver) {
+    public void setReceiver(Account receiver) {
         this.receiver = receiver;
     }
 
-    public long getSender() {
+    public Account getSender() {
         return sender;
     }
 
-    public void setSender(long sender) {
+    public void setSender(Account sender) {
         this.sender = sender;
     }
 }

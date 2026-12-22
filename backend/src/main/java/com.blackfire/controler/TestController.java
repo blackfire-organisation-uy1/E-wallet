@@ -1,7 +1,9 @@
 package com.blackfire.controler;
 
 
+import com.blackfire.model.Admin;
 import com.blackfire.model.Users;
+import com.blackfire.repository.AdminRepository;
 import com.blackfire.repository.UserRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -9,14 +11,18 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class TestController {
     private final UserRepository userRepository;
-    public TestController(UserRepository userRepository) {
+    private final AdminRepository adminRepository;
+
+    public TestController(UserRepository userRepository, AdminRepository adminRepository) {
         this.userRepository = userRepository;
+        this.adminRepository = adminRepository;
     }
 
     @GetMapping("/api/test")
     public String testDatabase(){
-        Users users = new Users("gael","boomides@gamil.com","labalelals",647454855);
-        userRepository.save(users);
-        return "utilisateur savegarder et id:"+users.getId();
+        Admin admin =adminRepository.save(new Admin());
+        Users user = new Users("gael","boomides@gamil.com","labalelals",647454855,admin);
+        userRepository.save(user);
+        return "utilisateur savegarder et id:"+user.getId();
     }
 }

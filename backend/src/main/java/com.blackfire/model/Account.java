@@ -11,8 +11,9 @@ public class Account {
     private int pin;
 
     // relation 1 account -> 1 user
-    @OneToOne(mappedBy ="account", cascade = CascadeType.ALL,orphanRemoval = true)
-    private long IdUser;
+    @ManyToOne
+    @JoinColumn(name ="user_id")
+    private Users user;
 
     //constructor vide
     public Account() {
@@ -21,9 +22,9 @@ public class Account {
 
     //constructor with champs
 
-    public Account (long id, long idUser, long balance, int pin) {
+    public Account (long id, Users user, long balance, int pin) {
         this.id = id;
-        this.IdUser = idUser;
+        this.user = user;
         this.balance = balance;
         this.pin = pin;
     }
@@ -44,7 +45,7 @@ public class Account {
     }
 
     public long getIdUser() {
-        return IdUser;
+        return user.getId();
     }
 
     // setters

@@ -19,6 +19,7 @@ public class Users {
     @OneToMany(mappedBy ="user", cascade = CascadeType.ALL,orphanRemoval = true)
     private final List<Account> accounts = new ArrayList<>();
 
+
     //relation 1 user -> 1 admin
     @ManyToOne
     @JoinColumn(name = "admin_id")
@@ -30,11 +31,13 @@ public class Users {
 
     //constructor with champ
 
-    public Users(String name, String email, String password, int number) {
-        Name = name;
-        Email = email;
-        Password = password;
-        Number = number;
+    public Users(String name, String email, String password, int number, Admin admin) {
+        this.Name = name;
+        this.Email = email;
+        this.Password = password;
+        this.Number = number;
+        this.admin = admin;
+
     }
 
     // getters et setters

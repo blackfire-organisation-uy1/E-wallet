@@ -1,11 +1,9 @@
 package com.blackfire.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.*;
 
-import javax.annotation.processing.Generated;
+import java.util.List;
+
 
 @Entity
 
@@ -17,21 +15,32 @@ public class Admin {
     private String email;
     private String password;
 
+    @OneToMany(mappedBy = "admin")
+    private List<Users> users;
+
     // constructeur vide
     public Admin() {}
 
     // constructeur avec champ
-    public Admin(long id, String name, String email, String password) {
+    public Admin(long id, String name,List<Users> users, String email, String password) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.password = password;
+        this.users = users;
 
     }
 
     // getters et setter
 
 
+    public List<Users> getUsers() {
+        return users;
+    }
+
+    public void setUsers(List<Users> users) {
+        this.users = users;
+    }
     public String getName() {
         return name;
     }
