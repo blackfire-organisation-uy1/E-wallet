@@ -12,10 +12,10 @@ public class Users {
     private long id;
 
     @Column(nullable = false)
-    private String Name;
+    private String name;
 
     @Column(nullable = false,unique = true)
-    private String Email;
+    private String email;
 
     @Column(nullable = false)
     private String Password;
@@ -40,8 +40,8 @@ public class Users {
     //constructor with champ
 
     public Users(String name, String email, String password, int number, Admin admin) {
-        this.Name = name;
-        this.Email = email;
+        this.name = name;
+        this.email = email;
         this.Password = password;
         this.Number = number;
         this.admin = admin;
@@ -50,47 +50,51 @@ public class Users {
 
     // getters et setters
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public long getId() {
-        return id;
+        return this.id;
     }
 
     public String getName() {
-        return Name;
+        return this.name;
     }
 
     public String getEmail() {
-        return Email;
+        return this.email;
     }
 
     public String getPassword() {
-        return Password;
+        return this.Password;
     }
 
     public int getNumber() {
-        return Number;
+        return this.Number;
     }
 
     public long getAdminId() {
-        return admin.getId();
+        return (admin != null)?this.admin.getId(): -1;
     }
 
     public List<Account> getAccounts() {
-        return accounts;
+        return this.accounts;
     }
 
     public void setEmail(String email) {
-        Email = email;
+        this.email = email;
     }
 
     public void setPassword(String password) {
-        Password = password;
+        this.Password = password;
     }
 
     public void setNumber(int number) {
-        Number = number;
+        this.Number = number;
     }
 
     public void setId(long id) {
-        
+        this.id = id;
     }
 }

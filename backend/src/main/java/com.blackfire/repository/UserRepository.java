@@ -12,11 +12,14 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<Users, Long> {
     boolean existsByEmail(String email);
 
-    void setId(long id);
-
-    List<Users> findAllByAdmind(Admin admin);
+    List<Users> findAllByAdmin(Admin admin);
 
     Optional<Users> findByEmail(String email);
 
     List<Users> findByEmailContainingIgnoreCase(String email);
+
+    List<Users> findByName(String name);
+
+    List<Users> findByNameContainingIgnoreCase(String name);
+
 }

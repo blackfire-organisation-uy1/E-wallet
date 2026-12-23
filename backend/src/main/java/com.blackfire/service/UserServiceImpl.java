@@ -19,10 +19,15 @@ public class UserServiceImpl implements UserService {
         return userRepo.findById(id).orElse(null);
     }
 
+    @Override
+    public List<Users> searchByEmail(String email) {
+        return userRepo.findByEmailContainingIgnoreCase(email);
+    }
+
 
     @Override
     public List<Users> findByNameContainingIgnoreCase(String name) {
-        return List.of();
+        return userRepo.findByNameContainingIgnoreCase(name);
     }
 
     @Override
@@ -41,14 +46,10 @@ public class UserServiceImpl implements UserService {
 
     }
 
-    @Override
-    public List<Users> searchByEmail(String email) {
-        return List.of();
-    }
 
     @Override
     public List<Users> searchByName(String name) {
-        return List.of();
+        return userRepo.findByNameContainingIgnoreCase(name);
     }
 
     @Override

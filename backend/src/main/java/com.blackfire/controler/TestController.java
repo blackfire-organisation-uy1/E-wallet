@@ -1,6 +1,6 @@
 package com.blackfire.controler;
 
-
+import  java.util.Scanner;
 import com.blackfire.model.Admin;
 import com.blackfire.model.Users;
 import com.blackfire.repository.AdminRepository;
@@ -23,10 +23,11 @@ public class TestController {
         Admin admin = new Admin();
         admin.setEmail("admin@gmail.com");
         admin.setPassword("admin");
-        admin.setName("admin");
+        admin.setName("admin"+System.currentTimeMillis());
         admin =adminRepository.save(admin);
-        Users user = new Users("gael","boomides@gamil.com","labalelals",647454855,admin);
+        String mail = "user" + System.currentTimeMillis() + "@gmail.com";
+        Users user = new Users("gael",mail,"labalelals",647454855,admin);
         userRepository.save(user);
-        return "utilisateur savegarder et id:"+user.getId()+ "avecv son admin :"+admin.getName();
+        return "utilisateur savegarder \n id:"+user.getId()+ " \n  admin :"+admin.getName();
     }
 }
