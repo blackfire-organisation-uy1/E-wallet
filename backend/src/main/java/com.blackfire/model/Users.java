@@ -28,7 +28,7 @@ public class Users {
     private final List<Account> accounts = new ArrayList<>();
 
 
-    //relation 1 user -> 1 admin
+    //plusieurs utilisateurs peuvent etre associés a un admin
     @ManyToOne
     @JoinColumn(name = "admin_id")
     private Admin admin;
